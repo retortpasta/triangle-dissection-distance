@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=21mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\definecolor{edge}{HTML}{203645}
+\definecolor{one}{HTML}{F6C26E}
+\definecolor{two}{HTML}{B2D9DA}
+\definecolor{three}{HTML}{BDAED2}
+\hypersetup{pdftitle={Every triangle has a partner at dissection distance three},pdfauthor={Yusuke Saito}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\tikzset{part/.style={draw=edge,line width=.65pt,line join=round},letter/.style={font=\footnotesize,inner sep=1pt},panel/.style={font=\small\bfseries}}
+\begin{document}
+\noindent{\LARGE\bfseries Every triangle has a partner\\[2pt]at dissection distance three\par}
+\vspace{6pt}
+\noindent{\large Yusuke Saito}\hfill 3 December 2026
+\vspace{10pt}
+
+\noindent\textbf{Abstract.} For every triangle we construct another of the same area for which the minimum number of pieces in a dissection is exactly three. The pieces come from a parallelogram, with one half-turn giving each of the two triangles. To prove minimality, we exhibit three points in the target whose pairwise distances all exceed the diameter of the source. The same argument gives a lower bound of $m+1$ pieces when a side of a target triangle has length exactly $m$ times the source diameter, for any integer $m\ge2$.
+
+\section{A three-piece construction}
+
+For equal-area polygons $S$ and $T$, write $d(S,T)$ for the least number of polygonal pieces in a dissection: the pieces tile $S$ with disjoint interiors and tile $T$ after separate Euclidean isometries. Shared boundaries are allowed. We permit reflections; the construction itself uses only half-turns and the identity.
+
+In January 2020, Nandakumar R. asked for two triangles with $d(S,T)=3$~\cite{MO}. In a comment on 20 January, Gerhard Paseman proposed cutting a rectangle from a corner to the midpoints of its two opposite sides. He observed that the pieces form two triangles and raised the lower-bound question. We use his construction in a parallelogram and prove that two pieces cannot suffice for the resulting pair.
+
+\begin{theorem}\label{thm:three}
+Let $S$ be any nondegenerate triangle. Choose a longest side, take an endpoint as the origin, and write $v$ for the other endpoint and $w$ for the opposite vertex. Set $u=(w-v)/2$. Then
+\[
+ S=\conv\{0,v,2u+v\},\qquad T=\conv\{0,u,u+2v\}
+ \quad\text{satisfy}\quad d(S,T)=3.
+\]
+\end{theorem}
+
+\noindent\textit{The common dissection.}
+Set $O=0$, $U=u$, $V=v$, $R=u+v$, and consider the parallelogram $OURV$.
+Let $M=u+v/2$ be the midpoint of $UR$ and $N=v+u/2$ the midpoint of $VR$.
+Cut along $OM$ and $ON$. The resulting pieces are the triangle $OUM$, the
+quadrilateral $OMRN$, and the triangle $ONV$.
+
+From the parallelogram, turn $OUM$ through $180^\circ$ about $M$. Its vertex
+$O$ moves to $A=2u+v$ and $U$ moves to $R$. The two pieces left in place and
+the moved triangle fill $S$. Indeed, $M$ lies halfway from $O$ to $A$, and $R$
+halfway from $V$ to $A$. To form $T$ from the parallelogram, instead turn
+$ONV$ through $180^\circ$ about $N$. This sends $O$ to $B=u+2v$ and $V$ to $R$.
+Now $N$ is the midpoint of $OB$ and $R$ the midpoint of $UB$.
+These operations therefore give $d(S,T)\le3$. Both triangles have area
+$|\det(u,v)|$.
+
+\medskip\noindent\textbf{An integer example.} Choose $v=(8,0)$, $w=(4,4)$, and consequently $u=(-2,2)$. The resulting
+triangles have area 16. The diagram uses the same axis orientation and
+scale for each of the three shapes.
+\begin{center}
+\begin{tikzpicture}[x=.405cm,y=.405cm]
+\begin{scope}
+ \path[part,fill=one] (4,4)--(6,2)--(2,2)--cycle;
+ \path[part,fill=two] (0,0)--(2,2)--(6,2)--(7,1)--cycle;
+ \path[part,fill=three] (0,0)--(7,1)--(8,0)--cycle;
+ \node[letter,below left] at (0,0) {$O$};
+ \node[letter,below right] at (8,0) {$V$};
+ \node[letter,above] at (4,4) {$A$};
+ \node[panel] at (4,-2) {Source $S$};
+\end{scope}
+\begin{scope}[shift={(12,0)}]
+ \path[part,fill=one] (0,0)--(-2,2)--(2,2)--cycle;
+ \path[part,fill=two] (0,0)--(2,2)--(6,2)--(7,1)--cycle;
+ \path[part,fill=three] (0,0)--(7,1)--(8,0)--cycle;
+ \node[letter,below left] at (0,0) {$O$};
+ \node[letter,below right] at (8,0) {$V$};
+ \node[letter,above left] at (-2,2) {$U$};
+ \node[letter,above] at (2,2) {$M$};
+ \node[letter,above] at (6,2) {$R$};
+ \node[letter,right] at (7,1) {$N$};
+ \node[panel] at (3,-2) {Parallelogram};
+\end{scope}
+\begin{scope}[shift={(24,0)}]
+ \path[part,fill=one] (0,0)--(-2,2)--(2,2)--cycle;
+ \path[part,fill=two] (0,0)--(2,2)--(6,2)--(7,1)--cycle;
+ \path[part,fill=three] (14,2)--(7,1)--(6,2)--cycle;
+ \node[letter,below] at (0,0) {$O$};
+ \node[letter,above left] at (-2,2) {$U$};
+ \node[letter,above] at (14,2) {$B$};
+ \node[panel] at (6,-2) {Target $T$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{center}\begin{minipage}{.92\linewidth}\small
+\textbf{Figure 1.} In the middle panel,
+$O=(0,0)$, $U=(-2,2)$, $V=(8,0)$, $R=(6,2)$, $M=(2,2)$ and $N=(7,1)$.
+From left to right, the upper triangle turns about $M$, then the lower
+triangle turns about $N$. The central quadrilateral stays fixed.
+\end{minipage}\end{center}
+
+\newpage
+\section{A diameter obstruction}
+
+\noindent\textit{Proof of the lower bound in Theorem~\ref{thm:three}.}
+Let $D=|v|$. The diameter of $S$ is $D$: the distance between two convex combinations of vertices is at most the largest vertex distance, by the triangle inequality. In particular, every piece of $S$ and every isometric image of that piece has diameter at most $D$.
+
+The target side $UB$ has length $2D$. Its midpoint $R$ lies in the relative interior of the side. Move $R$ a small positive distance $t$ along the inward unit normal to obtain a point $X$ inside $T$. Such a $t$ exists because $R$ lies strictly inside both half-planes bounded by the other two sides. Pythagoras gives
+\[
+ |U-B|=2D,\qquad |U-X|=|X-B|=\sqrt{D^2+t^2}>D.
+\]
+Each piece can cover at most one of $U,X,B$. Covering the target therefore takes at least three pieces. Together with the construction on page~1, this proves the theorem.\hfill$\square$
+
+\medskip
+\noindent In the integer example, $D=8$ and we may use $X=(6,1)$: the line $y=1$ meets $T$ along the segment from $(-1,1)$ to $(7,1)$. The two squared distances from $X$ to the base endpoints are both $65$, whereas $D^2=64$.
+
+\begin{center}
+\begin{tikzpicture}[x=.54cm,y=.54cm]
+ \path[part,fill=two!40] (0,0)--(-2,2)--(14,2)--cycle;
+ \draw[edge,densely dashed] (6,2)--(6,1);
+ \draw[edge,thin] (-2,2)--(6,1)--(14,2);
+ \foreach \px/\py in {-2/2,6/1,14/2} \fill[edge] (\px,\py) circle (1.5pt);
+ \node[letter,above left] at (-2,2) {$U$};
+ \node[letter,above] at (6,2) {$R$};
+ \node[letter,above right] at (14,2) {$B$};
+ \node[letter,below] at (6,1) {$X$};
+ \draw[edge,thin] (5.76,2)--(5.76,1.76)--(6,1.76);
+\end{tikzpicture}
+
+\small\textbf{Figure 2.} The three marked points in $T$ have pairwise distances $16$, $\sqrt{65}$ and $\sqrt{65}$.
+\end{center}
+
+\medskip
+\noindent\textbf{A bound for longer target sides.}
+Let a source polygon have diameter $D$, and suppose a side of a target triangle has length $mD$ for an integer $m\ge2$. Then every dissection requires at least $m+1$ pieces. In coordinates along the side, begin with the $m+1$ points $(jD,0)$ for $0\le j\le m$. Keep the two endpoints fixed. Move the other points normally inward by small, distinct positive amounts, all chosen so that the points remain in the triangle. Adjacent points are now strictly farther than $D$ apart because their horizontal separation is $D$ and their heights differ. Nonadjacent points have horizontal separation at least $2D$.
+
+For a side of arbitrary length $L$, Tarski's diameter bound~\cite{TAR} gives $\lceil L/D\rceil$: the intervals spanned by the pieces on the target side cover it, and each has length at most $D$. Our point construction strengthens this bound by one at the stated integer ratios. Abbott et al.~\cite{ABB} already applied the diameter bound to thin triangles of fixed area, showing that triangle pairs have no finite worst-case piece count. The existence of pairs with minimum exactly $n$ for every prescribed $n\ge4$ is not determined here.
+
+\begin{thebibliography}{9}\small
+\bibitem{MO} Nandakumar R., \emph{On dissecting a triangle into another
+triangle}, MathOverflow, 19 January 2020. See also Gerhard Paseman's
+construction in the comments, 20 January 2020.
+\href{https://mathoverflow.net/questions/350735/on-dissecting-a-triangle-into-another-triangle}{mathoverflow.net/questions/350735}.
+\bibitem{TAR} A. Tarski, \emph{The degree of equivalence of polygons} (in Polish),
+M\l{}ody matematyk \textbf{1} (1931), pp.~37--44.
+\href{https://www.deltami.edu.pl/media/articles/1975/04/delta-1975-04-o-stopniu-rownowaznosci-wielokatow.pdf}{Facsimile reprint}.
+\bibitem{ABB} T. G. Abbott, Z. Abel, D. Charlton, E. D. Demaine,
+M. L. Demaine and S. D. Kominers, \emph{Hinged dissections exist},
+Proc. 24th ACM Symposium on Computational Geometry, 2008, pp.~110--119.
+\href{https://erikdemaine.org/papers/HingedDissections_SoCG2008/}{Authors' paper page}.
+\end{thebibliography}
+\end{document}
